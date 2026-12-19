@@ -1,7 +1,7 @@
 @charset "UTF-8";
 
 :root {
-	--three-pane-list-width: clamp(20rem, 29vw, 28rem);
+	--three-pane-list-width: clamp(24rem, 34vw, 36rem);
 }
 
 .header > .item.layout-toggle {
@@ -83,8 +83,30 @@
 		overflow: visible;
 	}
 
-	html.three-pane body.normal #global > #first_load {
-		position: absolute;
+	/* Keep the article metadata readable instead of forcing it onto one clipped line. */
+	html.three-pane body.normal #stream.normal > .flux > .flux_header {
+		flex-wrap: wrap;
+		align-items: center;
+	}
+
+	html.three-pane body.normal #stream.normal > .flux > .flux_header > .item.titleAuthorSummaryDate {
+		order: 1;
+		flex: 1 1 100%;
+		width: 100%;
+		min-width: 0;
+		overflow: visible;
+	}
+
+	html.three-pane body.normal #stream.normal > .flux > .flux_header > .item.titleAuthorSummaryDate > .title {
+		white-space: normal;
+		overflow: visible;
+		overflow-wrap: anywhere;
+		text-overflow: clip;
+	}
+
+	html.three-pane body.normal #stream.normal > .flux > .flux_header > .item.titleAuthorSummaryDate > .date {
+		white-space: normal;
+		overflow: visible;
 	}
 
 	html.three-pane body.normal #stream.normal > .flux > .flux_content {
