@@ -124,9 +124,11 @@
 		user-select: none !important;
 	}
 
-	/* Keep the feed name and date on the first row; give the article title breathing room. */
+	/* Keep controls, feed name and date on row one; the article title always starts row two. */
 	html.three-pane body.normal #stream.normal > .flux > .flux_header {
-		flex-wrap: wrap;
+		display: grid;
+		grid-template-columns: auto auto minmax(0, 1fr) auto auto auto auto;
+		grid-template-rows: auto auto auto;
 		align-items: center;
 	}
 
@@ -134,20 +136,57 @@
 		display: contents;
 	}
 
+	html.three-pane body.normal #stream.normal > .flux > .flux_header > .item.manage:has(> .read) {
+		grid-column: 1;
+		grid-row: 1;
+	}
+
+	html.three-pane body.normal #stream.normal > .flux > .flux_header > .item.manage:has(> .bookmark) {
+		grid-column: 2;
+		grid-row: 1;
+	}
+
 	html.three-pane body.normal #stream.normal > .flux > .flux_header > .item.website {
-		flex: 0 1 45%;
-		max-width: 45%;
-		min-width: 0;
+		grid-column: 3;
+		grid-row: 1;
+		max-width: none;
 		width: auto;
+		min-width: 0;
+		overflow: hidden;
+	}
+
+	html.three-pane body.normal #stream.normal > .flux > .flux_header > .item.titleAuthorSummaryDate > .date {
+		grid-column: 4;
+		grid-row: 1;
+		margin-inline-start: 0;
+		padding-inline: var(--frss-padding-flux-items);
+		white-space: nowrap;
+		overflow: visible;
+	}
+
+	html.three-pane body.normal #stream.normal > .flux > .flux_header > .item.labels {
+		grid-column: 5;
+		grid-row: 1;
+	}
+
+	html.three-pane body.normal #stream.normal > .flux > .flux_header > .item.share {
+		grid-column: 6;
+		grid-row: 1;
+	}
+
+	html.three-pane body.normal #stream.normal > .flux > .flux_header > .item.link {
+		grid-column: 7;
+		grid-row: 1;
 	}
 
 	html.three-pane body.normal #stream.normal > .flux > .flux_header > .item.thumbnail {
-		order: 1;
+		grid-column: 1;
+		grid-row: 2 / span 2;
 	}
 
 	html.three-pane body.normal #stream.normal > .flux > .flux_header .item.titleAuthorSummaryDate > .title {
-		order: 1;
-		flex: 1 1 0;
+		grid-column: 1 / -1;
+		grid-row: 2;
 		min-width: 0;
 		padding-inline: var(--frss-padding-flux-items);
 		white-space: normal;
@@ -156,20 +195,20 @@
 		text-overflow: clip;
 	}
 
+	html.three-pane body.normal #stream.normal > .flux > .flux_header.has-thumbnail .item.titleAuthorSummaryDate > .title {
+		grid-column: 2 / -1;
+	}
+
 	html.three-pane body.normal #stream.normal > .flux > .flux_header .item.titleAuthorSummaryDate > .summary {
-		order: 2;
-		flex: 1 1 100%;
+		grid-column: 1 / -1;
+		grid-row: 3;
 		padding-inline: var(--frss-padding-flux-items);
 	}
 
-	html.three-pane body.normal #stream.normal > .flux > .flux_header .item.titleAuthorSummaryDate > .date {
-		order: 0;
-		flex: 0 0 auto;
-		margin-inline-start: auto;
-		padding-inline: var(--frss-padding-flux-items);
-		white-space: nowrap;
-		overflow: visible;
+	html.three-pane body.normal #stream.normal > .flux > .flux_header.has-thumbnail .item.titleAuthorSummaryDate > .summary {
+		grid-column: 2 / -1;
 	}
+
 
 	html.three-pane body.normal #stream.normal > .flux > .flux_content {
 		display: none;
