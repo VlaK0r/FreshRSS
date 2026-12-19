@@ -1,0 +1,36 @@
+name: freshrss-threepane-test
+
+services:
+  freshrss:
+    image: vlakor/freshrss-threepane-test:edge
+    build:
+      context: https://github.com/VlaK0r/FreshRSS.git#feat/three-pane-layout
+      dockerfile: Docker/Dockerfile
+    container_name: freshrss-threepane-test
+    restart: unless-stopped
+    logging:
+      options:
+        max-size: 10m
+        max-file: 3
+    ports:
+      - "127.0.0.1:8098:80"
+    volumes:
+      - data:/var/www/FreshRSS/data
+      - extensions:/var/www/FreshRSS/extensions
+    environment:
+      TZ: Europe/Moscow
+      CRON_MIN: ""
+      DISABLE_UPDATE: "1"
+      ENABLE_ACCESS_LOG: "0"
+    healthcheck:
+      test: ["CMD", "cli/health.php"]
+      timeout: 10s
+      start_period: 60s
+      interval: 75s
+      retries: 3
+
+volumes:
+  data:
+    name: freshrss-threepane-test-data
+  extensions:
+    name: freshrss-threepane-test-extensions
