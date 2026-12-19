@@ -51,6 +51,15 @@
 		<?php } ?>
 	</div>
 
+	<?php if (FreshRSS_Auth::hasAccess() && Minz_Request::is('index', 'normal')) { ?>
+	<nav class="item layout-toggle">
+		<button class="btn" type="button" id="toggle-three-pane"
+			aria-label="<?= _t('gen.menu.display') ?>"
+			title="<?= _t('gen.menu.display') ?>"
+			aria-pressed="false"><span aria-hidden="true">▥</span></button>
+	</nav>
+	<?php } ?>
+
 	<?php if (FreshRSS_Auth::hasAccess()) { ?>
 	<nav class="item configure">
 		<div class="dropdown">
