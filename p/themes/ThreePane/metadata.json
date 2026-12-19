@@ -1,0 +1,8 @@
+{
+	"name": "ThreePane",
+	"author": "VlaKor",
+	"description": "Compatibility theme for existing installations. The three-pane layout is now controlled by the header button.",
+	"version": 0.2,
+	"files": ["_frss.css", "three-pane.css"],
+	"theme-color": {"dark": "#1f1f1f", "light": "#f0f0f0"}
+}

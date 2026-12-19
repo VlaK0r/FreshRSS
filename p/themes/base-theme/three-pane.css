@@ -1,0 +1,251 @@
+@charset "UTF-8";
+
+:root {
+	--three-pane-list-width: clamp(20rem, 22vw, 26rem);
+}
+
+.three-pane-resizer {
+	display: none;
+}
+
+.header > .item.layout-toggle {
+	width: 3.25rem;
+	text-align: center;
+	white-space: nowrap;
+}
+
+.header > .item.layout-toggle .btn {
+	min-width: 2.5rem;
+	padding: 0.4rem;
+	font-size: 1.35rem;
+	line-height: 1.2;
+}
+
+.header > .item.layout-toggle .btn[aria-pressed="true"] {
+	background-color: var(--frss-background-color-middle);
+	font-weight: bold;
+}
+
+@media (max-width: 1199px) {
+	.header > .item.layout-toggle {
+		display: none;
+	}
+}
+
+@media (min-width: 1200px) {
+	html.three-pane body.normal .header {
+		position: sticky;
+		top: 0;
+		z-index: 70;
+	}
+
+	html.three-pane body.normal #global {
+		display: grid;
+		grid-template-columns: var(--width-aside, 300px) var(--three-pane-list-width) minmax(0, 1fr);
+		grid-template-rows: auto auto;
+		align-items: start;
+		width: 100%;
+		height: auto;
+		min-height: calc(100vh - var(--three-pane-header-height, 3.5rem));
+		table-layout: auto;
+	}
+
+	html.three-pane body.normal #global > #aside_feed {
+		display: block;
+		grid-column: 1;
+		grid-row: 1 / span 2;
+		position: sticky;
+		top: var(--three-pane-header-height, 3.5rem);
+		width: auto;
+		min-width: 0;
+		height: calc(100vh - var(--three-pane-header-height, 3.5rem));
+		box-sizing: border-box;
+		overflow-x: hidden;
+		overflow-y: auto;
+		overscroll-behavior: contain;
+	}
+
+	html.three-pane body.normal #global > .nav_menu {
+		grid-column: 2 / 4;
+		grid-row: 1;
+		position: sticky;
+		top: var(--three-pane-header-height, 3.5rem);
+		z-index: 60;
+		min-width: 0;
+		background-color: var(--frss-background-color, #fff);
+		box-shadow: 0 1px 0 var(--frss-border-color, #999);
+	}
+
+	html.three-pane body.normal #global > #stream {
+		grid-column: 2;
+		grid-row: 2;
+		margin: 0;
+		display: block;
+		width: auto;
+		min-width: 0;
+		height: auto;
+		overflow: visible;
+	}
+
+	/* Drag this separator to resize the article list and reading pane. */
+	html.three-pane body.normal #global > .three-pane-resizer {
+		display: block;
+		position: fixed;
+		top: calc(var(--three-pane-header-height, 3.5rem) + var(--three-pane-toolbar-height, 3.5rem));
+		bottom: 0;
+		inset-inline-start: calc(var(--width-aside, 300px) + var(--three-pane-list-width) - 4px);
+		z-index: 45;
+		width: 8px;
+		cursor: col-resize;
+		touch-action: none;
+		user-select: none;
+	}
+
+	html.three-pane body.normal #global > .three-pane-resizer::after {
+		content: "";
+		position: absolute;
+		top: 0;
+		bottom: 0;
+		inset-inline-start: 3px;
+		width: 2px;
+		background-color: var(--frss-border-color, #999);
+		opacity: 0;
+		transition: opacity 0.15s ease;
+	}
+
+	html.three-pane body.normal #global > .three-pane-resizer:hover::after,
+	html.three-pane body.normal #global > .three-pane-resizer:focus-visible::after {
+		opacity: 1;
+	}
+
+	html.three-pane-resizing,
+	html.three-pane-resizing * {
+		cursor: col-resize !important;
+		user-select: none !important;
+	}
+
+	/* Keep controls, feed name and date on row one; the article title always starts row two. */
+	html.three-pane body.normal #stream.normal > .flux > .flux_header {
+		display: grid;
+		grid-template-columns: auto auto minmax(0, 1fr) auto auto auto auto;
+		grid-template-rows: auto auto auto;
+		align-items: center;
+	}
+
+	html.three-pane body.normal #stream.normal > .flux > .flux_header > .item.titleAuthorSummaryDate {
+		display: contents;
+	}
+
+	html.three-pane body.normal #stream.normal > .flux > .flux_header > .item.manage:has(> .read) {
+		grid-column: 1;
+		grid-row: 1;
+	}
+
+	html.three-pane body.normal #stream.normal > .flux > .flux_header > .item.manage:has(> .bookmark) {
+		grid-column: 2;
+		grid-row: 1;
+	}
+
+	html.three-pane body.normal #stream.normal > .flux > .flux_header > .item.website {
+		grid-column: 3;
+		grid-row: 1;
+		max-width: none;
+		width: auto;
+		min-width: 0;
+		overflow: hidden;
+	}
+
+	html.three-pane body.normal #stream.normal > .flux > .flux_header > .item.titleAuthorSummaryDate > .date {
+		grid-column: 4;
+		grid-row: 1;
+		margin-inline-start: 0;
+		padding-inline: var(--frss-padding-flux-items);
+		white-space: nowrap;
+		overflow: visible;
+	}
+
+	html.three-pane body.normal #stream.normal > .flux > .flux_header > .item.labels {
+		grid-column: 5;
+		grid-row: 1;
+	}
+
+	html.three-pane body.normal #stream.normal > .flux > .flux_header > .item.share {
+		grid-column: 6;
+		grid-row: 1;
+	}
+
+	html.three-pane body.normal #stream.normal > .flux > .flux_header > .item.link {
+		grid-column: 7;
+		grid-row: 1;
+	}
+
+	html.three-pane body.normal #stream.normal > .flux > .flux_header > .item.thumbnail {
+		grid-column: 1;
+		grid-row: 2 / span 2;
+	}
+
+	html.three-pane body.normal #stream.normal > .flux > .flux_header .item.titleAuthorSummaryDate > .title {
+		grid-column: 1 / -1;
+		grid-row: 2;
+		min-width: 0;
+		padding-inline: var(--frss-padding-flux-items);
+		white-space: normal;
+		overflow: visible;
+		overflow-wrap: anywhere;
+		text-overflow: clip;
+	}
+
+	html.three-pane body.normal #stream.normal > .flux > .flux_header.has-thumbnail .item.titleAuthorSummaryDate > .title {
+		grid-column: 2 / -1;
+	}
+
+	html.three-pane body.normal #stream.normal > .flux > .flux_header .item.titleAuthorSummaryDate > .summary {
+		grid-column: 1 / -1;
+		grid-row: 3;
+		padding-inline: var(--frss-padding-flux-items);
+	}
+
+	html.three-pane body.normal #stream.normal > .flux > .flux_header.has-thumbnail .item.titleAuthorSummaryDate > .summary {
+		grid-column: 2 / -1;
+	}
+
+
+	html.three-pane body.normal #stream.normal > .flux > .flux_content {
+		display: none;
+	}
+
+	html.three-pane body.normal #stream.normal > .flux.current.active > .flux_content {
+		position: fixed;
+		top: calc(var(--three-pane-header-height, 3.5rem) + var(--three-pane-toolbar-height, 3.5rem));
+		inset-inline-start: calc(var(--width-aside, 300px) + var(--three-pane-list-width));
+		inset-inline-end: 0;
+		bottom: 0;
+		z-index: 30;
+		margin: 0;
+		padding: 1.5rem 0 3rem;
+		display: block;
+		max-width: none;
+		width: auto;
+		height: auto;
+		box-sizing: border-box;
+		overflow-x: hidden;
+		overflow-y: auto;
+		overscroll-behavior: contain;
+		background-color: var(--frss-background-color, #fff);
+		border-inline-start: 1px solid var(--frss-border-color, #999);
+		box-shadow: inset 1px 0 2px var(--frss-box-shadow-color-transparent, #0003);
+	}
+
+	html.three-pane body.normal #stream.normal > .flux.current.active > .flux_content .content {
+		margin: 0 auto;
+		max-width: 900px;
+		width: 100%;
+		box-sizing: border-box;
+	}
+
+	html.three-pane body.normal #stream.normal > .flux.current.active > .flux_content .content > header,
+	html.three-pane body.normal #stream.normal > .flux.current.active > .flux_content .content > .text,
+	html.three-pane body.normal #stream.normal > .flux.current.active > .flux_content .content > footer {
+		padding-inline: clamp(1rem, 3vw, 3rem);
+	}
+}

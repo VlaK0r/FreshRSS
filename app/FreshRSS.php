@@ -134,11 +134,13 @@ class FreshRSS extends Minz_FrontController {
 				FreshRSS_View::appendThemeColors($theme['theme-color']);
 			}
 		}
+		FreshRSS_View::appendStyle(Minz_Url::display('/themes/base-theme/three-pane.css?' . @filemtime(PUBLIC_PATH . '/themes/base-theme/three-pane.css')));
 		//Use prepend to insert before extensions. Added in reverse order.
 		if (!in_array(Minz_Request::controllerName(), ['index', ''], true)) {
 			FreshRSS_View::prependScript(Minz_Url::display('/scripts/extra.js?' . @filemtime(PUBLIC_PATH . '/scripts/extra.js')));
 		}
 		FreshRSS_View::prependScript(Minz_Url::display('/scripts/main.js?' . @filemtime(PUBLIC_PATH . '/scripts/main.js')));
+		FreshRSS_View::prependScript(Minz_Url::display('/scripts/three-pane.js?' . @filemtime(PUBLIC_PATH . '/scripts/three-pane.js')), defer: false, async: false);
 	}
 
 	public static function preLayout(): void {
