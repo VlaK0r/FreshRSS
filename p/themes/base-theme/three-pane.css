@@ -1,7 +1,11 @@
 @charset "UTF-8";
 
 :root {
-	--three-pane-list-width: clamp(24rem, 34vw, 36rem);
+	--three-pane-list-width: clamp(20rem, 22vw, 26rem);
+}
+
+.three-pane-resizer {
+	display: none;
 }
 
 .header > .item.layout-toggle {
@@ -81,6 +85,43 @@
 		min-width: 0;
 		height: auto;
 		overflow: visible;
+	}
+
+	/* Drag this separator to resize the article list and reading pane. */
+	html.three-pane body.normal #global > .three-pane-resizer {
+		display: block;
+		position: fixed;
+		top: calc(var(--three-pane-header-height, 3.5rem) + var(--three-pane-toolbar-height, 3.5rem));
+		bottom: 0;
+		inset-inline-start: calc(var(--width-aside, 300px) + var(--three-pane-list-width) - 4px);
+		z-index: 45;
+		width: 8px;
+		cursor: col-resize;
+		touch-action: none;
+		user-select: none;
+	}
+
+	html.three-pane body.normal #global > .three-pane-resizer::after {
+		content: "";
+		position: absolute;
+		top: 0;
+		bottom: 0;
+		inset-inline-start: 3px;
+		width: 2px;
+		background-color: var(--frss-border-color, #999);
+		opacity: 0;
+		transition: opacity 0.15s ease;
+	}
+
+	html.three-pane body.normal #global > .three-pane-resizer:hover::after,
+	html.three-pane body.normal #global > .three-pane-resizer:focus-visible::after {
+		opacity: 1;
+	}
+
+	html.three-pane-resizing,
+	html.three-pane-resizing * {
+		cursor: col-resize !important;
+		user-select: none !important;
 	}
 
 	/* Keep the article metadata readable instead of forcing it onto one clipped line. */
