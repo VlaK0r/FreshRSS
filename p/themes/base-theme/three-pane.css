@@ -124,29 +124,50 @@
 		user-select: none !important;
 	}
 
-	/* Keep the article metadata readable instead of forcing it onto one clipped line. */
+	/* Keep the feed name and date on the first row; give the article title breathing room. */
 	html.three-pane body.normal #stream.normal > .flux > .flux_header {
 		flex-wrap: wrap;
 		align-items: center;
 	}
 
 	html.three-pane body.normal #stream.normal > .flux > .flux_header > .item.titleAuthorSummaryDate {
-		order: 1;
-		flex: 1 1 100%;
-		width: 100%;
-		min-width: 0;
-		overflow: visible;
+		display: contents;
 	}
 
-	html.three-pane body.normal #stream.normal > .flux > .flux_header > .item.titleAuthorSummaryDate > .title {
+	html.three-pane body.normal #stream.normal > .flux > .flux_header > .item.website {
+		flex: 0 1 45%;
+		max-width: 45%;
+		min-width: 0;
+		width: auto;
+	}
+
+	html.three-pane body.normal #stream.normal > .flux > .flux_header > .item.thumbnail {
+		order: 1;
+	}
+
+	html.three-pane body.normal #stream.normal > .flux > .flux_header .item.titleAuthorSummaryDate > .title {
+		order: 1;
+		flex: 1 1 0;
+		min-width: 0;
+		padding-inline: var(--frss-padding-flux-items);
 		white-space: normal;
 		overflow: visible;
 		overflow-wrap: anywhere;
 		text-overflow: clip;
 	}
 
-	html.three-pane body.normal #stream.normal > .flux > .flux_header > .item.titleAuthorSummaryDate > .date {
-		white-space: normal;
+	html.three-pane body.normal #stream.normal > .flux > .flux_header .item.titleAuthorSummaryDate > .summary {
+		order: 2;
+		flex: 1 1 100%;
+		padding-inline: var(--frss-padding-flux-items);
+	}
+
+	html.three-pane body.normal #stream.normal > .flux > .flux_header .item.titleAuthorSummaryDate > .date {
+		order: 0;
+		flex: 0 0 auto;
+		margin-inline-start: auto;
+		padding-inline: var(--frss-padding-flux-items);
+		white-space: nowrap;
 		overflow: visible;
 	}
 
