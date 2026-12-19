@@ -1,6 +1,13 @@
 name: Build and publish ThreePane preview image
 
 on:
+  pull_request:
+    branches:
+      - edge
+    types:
+      - opened
+      - synchronize
+      - reopened
   push:
     branches:
       - feat/three-pane-layout
@@ -16,6 +23,7 @@ concurrency:
 
 jobs:
   build:
+    if: github.event_name != 'pull_request' || (github.event.pull_request.head.ref == 'feat/three-pane-layout' && github.event.pull_request.head.repo.full_name == github.repository)
     name: Build and publish Docker image
     runs-on: ubuntu-latest
     timeout-minutes: 60
@@ -36,7 +44,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          version="$(sed -n "s/^const FRESHRSS_VERSION = '\\(.*\\)'.*$/\\1/p" constants.php)"
+          version="$(awk -F"'" '/^const FRESHRSS_VERSION = / { print $2; exit }' constants.php)"
           test -n "$version"
           echo "value=$version" >> "$GITHUB_OUTPUT"
 
