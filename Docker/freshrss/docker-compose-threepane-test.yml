@@ -2,10 +2,8 @@ name: freshrss-threepane-test
 
 services:
   freshrss:
-    image: vlakor/freshrss-threepane-test:edge
-    build:
-      context: https://github.com/VlaK0r/FreshRSS.git#feat/three-pane-layout
-      dockerfile: Docker/Dockerfile
+    image: ghcr.io/vlak0r/freshrss:three-pane-preview
+    pull_policy: always
     container_name: freshrss-threepane-test
     restart: unless-stopped
     logging:
